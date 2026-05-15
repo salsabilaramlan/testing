@@ -3,45 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Analisis Tempahan Baju Sukan 2026</title>
+<title>Laporan Supplier — Baju Sukan 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
     --bg: #f4f3f0; --surface: #ffffff; --surface2: #f0efeb; --border: #e2e0da;
     --text: #1a1917; --text2: #6b6963; --text3: #9b9790;
-    --navy: #0d1b2a; --gold: #f7c948; --gold-dark: #d4a800;
-    --alpha: #c0392b; --beta: #2563a8; --gamma: #eab308; --delta: #16a34a; --sigma: #7c3aed;
+    --navy: #0d1b2a; --gold: #f7c948;
+    --alpha: #c0392b; --beta: #2563a8; --gamma: #ca8a04;
+    --delta: #16a34a; --sigma: #7c3aed; --omega: #0891b2;
     --radius: 10px; --radius-lg: 14px;
   }
-  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.5; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5; }
 
   .topbar { background: var(--navy); color: white; padding: 0 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 58px; position: sticky; top: 0; z-index: 100; }
-  .topbar h1 { font-size: 15px; font-weight: 600; color: white; letter-spacing: -0.2px; }
+  .topbar h1 { font-size: 15px; font-weight: 600; color: white; }
   .topbar-sub { font-size: 11px; color: rgba(255,255,255,0.45); margin-top: 1px; }
   .topbar-right { display: flex; align-items: center; gap: 10px; }
-  .interval-sel { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.18); border-radius: 7px; padding: 6px 10px; font-size: 12px; font-family: 'DM Sans', sans-serif; cursor: pointer; outline: none; }
-  .interval-sel option { color: #1a1a1a; background: white; }
-  .ring-wrap { position: relative; width: 34px; height: 34px; flex-shrink: 0; }
-  .ring-wrap svg { transform: rotate(-90deg); }
-  .ring-bg { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 3; }
-  .ring-fg { fill: none; stroke: var(--gold); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 1s linear; }
-  .ring-num { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 10px; font-weight: 600; color: white; font-family: 'DM Mono', monospace; }
-  .btn-refresh { background: var(--gold); color: var(--navy); border: none; border-radius: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background 0.15s, transform 0.1s; }
-  .btn-refresh:hover { background: #e8bb30; }
-  .btn-refresh:active { transform: scale(0.97); }
+  .btn { border: none; border-radius: 7px; padding: 7px 14px; font-size: 13px; font-weight: 600; font-family: 'DM Sans', sans-serif; cursor: pointer; display: flex; align-items: center; gap: 5px; transition: background 0.15s, transform 0.1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-gold:hover { background: #e8bb30; }
+  .btn-outline { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.25); }
+  .btn-outline:hover { background: rgba(255,255,255,0.2); }
   .spin { display: inline-block; }
   .spinning { animation: spin 0.7s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* TABS */
-  .tab-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 1.5rem; display: flex; gap: 0; position: sticky; top: 58px; z-index: 90; }
-  .tab-btn { padding: 12px 18px; font-size: 13px; font-weight: 500; color: var(--text2); cursor: pointer; border: none; background: none; border-bottom: 2px solid transparent; font-family: 'DM Sans', sans-serif; transition: color 0.15s, border-color 0.15s; white-space: nowrap; }
-  .tab-btn:hover { color: var(--text); }
-  .tab-btn.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 600; }
-
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
 
   .status-wrap { padding: 0.75rem 1.5rem; }
   .status-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 9px 14px; font-size: 12px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
@@ -49,129 +37,70 @@
   .s-dot.ok { background: #16a34a; }
   .s-dot.loading { background: #d97706; animation: pulse 1s ease-in-out infinite; }
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
-  .new-badge { background: #dcfce7; color: #15803d; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 20px; margin-left: 4px; animation: pop 0.3s ease; }
-  @keyframes pop { from{transform:scale(0.8);opacity:0} to{transform:scale(1);opacity:1} }
 
-  .main { padding: 0 1.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .main { padding: 0 1.5rem 2rem; max-width: 960px; margin: 0 auto; }
 
-  .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 1rem; }
-  .stat-box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; position: relative; overflow: hidden; }
-  .stat-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--accent, var(--navy)); border-radius: 3px 3px 0 0; }
-  .stat-box:nth-child(1) { --accent: var(--alpha); }
-  .stat-box:nth-child(2) { --accent: var(--gamma); }
-  .stat-box:nth-child(3) { --accent: var(--delta); }
-  .stat-box:nth-child(4) { --accent: var(--gold-dark); }
-  .s-lbl { font-size: 11px; color: var(--text2); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
-  .s-val { font-size: 28px; font-weight: 600; color: var(--text); letter-spacing: -0.5px; font-family: 'DM Mono', monospace; }
-  .s-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .filter-bar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 1rem; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .filter-lbl { font-size: 12px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.5px; }
+  .rumah-btn { font-size: 12px; padding: 5px 14px; border-radius: 20px; background: var(--surface2); color: var(--text2); cursor: pointer; border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.15s; }
+  .rumah-btn:hover { background: var(--border); }
 
-  .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
-  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 1rem 1.25rem; }
-  .card-head { font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; }
+  .laporan-wrap { display: flex; flex-direction: column; gap: 1.5rem; }
 
-  .bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
-  .b-lbl { font-size: 11px; color: var(--text2); width: 52px; flex-shrink: 0; text-align: right; display: flex; align-items: center; justify-content: flex-end; gap: 5px; }
-  .b-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .b-track { flex: 1; background: var(--surface2); border-radius: 5px; height: 22px; overflow: hidden; }
-  .b-fill { height: 100%; border-radius: 5px; display: flex; align-items: center; padding-left: 8px; font-size: 11px; font-weight: 600; color: white; min-width: 4px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
-  .b-num { font-size: 12px; font-weight: 600; color: var(--text); width: 26px; text-align: right; font-family: 'DM Mono', monospace; }
+  .rumah-section { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+  .rumah-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+  .rumah-title { display: flex; align-items: center; gap: 10px; }
+  .rumah-badge { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+  .rumah-name { font-size: 16px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .rumah-total { font-size: 12px; color: var(--text2); margin-top: 1px; }
+  .rumah-subtotal { font-size: 13px; font-weight: 600; font-family: 'DM Mono', monospace; color: var(--text); background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 14px; }
 
-  .layout { display: grid; grid-template-columns: 210px 1fr; gap: 10px; }
-  .kelas-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; align-self: start; position: sticky; top: 108px; }
-  .panel-head { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); font-size: 11px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: 0.6px; background: var(--surface2); }
-  .kelas-list { max-height: calc(100vh - 260px); overflow-y: auto; }
-  .kelas-item { padding: 9px 1rem; font-size: 13px; cursor: pointer; color: var(--text); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; transition: background 0.1s; user-select: none; }
-  .kelas-item:last-child { border-bottom: none; }
-  .kelas-item:hover { background: var(--surface2); }
-  .kelas-item.active { background: #eff6ff; color: #1e40af; font-weight: 600; }
-  .kelas-badge { background: var(--surface2); color: var(--text2); font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 20px; font-family: 'DM Mono', monospace; min-width: 24px; text-align: center; }
-  .kelas-item.active .kelas-badge { background: #1e40af; color: white; }
+  .tbl-wrap { overflow-x: auto; }
+  table.supplier-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .supplier-tbl th { padding: 9px 12px; text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); border-bottom: 2px solid var(--border); background: var(--surface2); }
+  .supplier-tbl th:first-child { text-align: left; min-width: 130px; }
+  .supplier-tbl td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--border); font-family: 'DM Mono', monospace; font-size: 13px; color: var(--text2); }
+  .supplier-tbl td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; font-weight: 600; color: var(--text); font-size: 13px; }
+  .supplier-tbl tr:last-child td { border-bottom: none; }
+  .supplier-tbl tr.jumlah-row td { background: var(--surface2); font-weight: 700; color: var(--text); border-top: 2px solid var(--border); border-bottom: none; font-family: 'DM Mono', monospace; font-size: 13px; }
+  .supplier-tbl tr.jumlah-row td:first-child { font-family: 'DM Sans', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text2); }
+  .supplier-tbl td.val-cell { color: var(--text); font-weight: 500; }
+  .supplier-tbl td.zero-cell { color: var(--text3); }
+  .jenis-pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
 
-  .right-panel { display: flex; flex-direction: column; gap: 10px; }
+  .grand-section { background: var(--navy); border-radius: var(--radius-lg); overflow: hidden; }
+  .grand-header { padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .grand-title { font-size: 14px; font-weight: 700; color: white; text-transform: uppercase; letter-spacing: 0.5px; }
+  .grand-tbl-wrap { overflow-x: auto; }
+  table.grand-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .grand-tbl th { padding: 9px 12px; text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.5); border-bottom: 1px solid rgba(255,255,255,0.1); }
+  .grand-tbl th:first-child { text-align: left; }
+  .grand-tbl td { padding: 9px 12px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.08); font-family: 'DM Mono', monospace; font-size: 13px; color: rgba(255,255,255,0.7); }
+  .grand-tbl td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; color: rgba(255,255,255,0.5); font-size: 11px; }
+  .grand-tbl tr.grand-jumlah td { border-top: 1px solid rgba(255,255,255,0.2); border-bottom: none; color: var(--gold); font-weight: 700; }
+  .grand-tbl tr.grand-jumlah td:first-child { color: rgba(255,255,255,0.6); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .grand-tbl td.gval { color: white; font-weight: 600; }
 
-  .saiz-tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
-  .saiz-tbl th { text-align: center; padding: 7px 10px; color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
-  .saiz-tbl th:first-child { text-align: left; }
-  .saiz-tbl td { text-align: center; padding: 7px 10px; border-bottom: 1px solid var(--border); }
-  .saiz-tbl td:first-child { text-align: left; font-weight: 600; color: var(--text); }
-  .saiz-tbl tr.total-row td { background: var(--surface2); font-weight: 700; border-bottom: none; border-top: 2px solid var(--border); font-family: 'DM Mono', monospace; }
-  .saiz-tbl td { color: var(--text2); }
-  .saiz-tbl td:last-child { font-weight: 600; color: var(--text); }
+  .empty { padding: 3rem; text-align: center; color: var(--text3); font-size: 13px; }
+  .hidden-section { display: none; }
 
-  .murid-wrap { overflow-x: auto; }
-  .murid-tbl { width: 100%; border-collapse: collapse; font-size: 13px; table-layout: fixed; }
-  .murid-tbl th { text-align: left; padding: 7px 10px; color: var(--text2); font-weight: 600; border-bottom: 1px solid var(--border); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; background: var(--surface2); }
-  .murid-tbl td { padding: 8px 10px; border-bottom: 1px solid var(--border); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .murid-tbl tr:last-child td { border-bottom: none; }
-  .murid-tbl tr:hover td { background: #fafaf9; }
-  .pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
-  .all-btn { font-size: 11px; padding: 3px 10px; border-radius: 20px; background: var(--surface2); color: var(--text2); cursor: pointer; border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.15s; }
-  .all-btn.active { background: var(--navy); color: white; border-color: var(--navy); }
-  .all-btn:hover:not(.active) { background: var(--border); }
-  .empty { padding: 2rem; text-align: center; color: var(--text3); font-size: 13px; }
-  .filter-btn { font-size: 11px; padding: 4px 12px; border-radius: 20px; background: var(--surface2); color: var(--text2); cursor: pointer; border: 1px solid var(--border); font-family: 'DM Sans', sans-serif; font-weight: 500; transition: all 0.15s; }
-  .filter-btn:hover:not(.active) { background: var(--border); }
-  .filter-btn.active.f-semua { background: var(--navy); color: white; border-color: var(--navy); }
-  .filter-btn.active.f-bayar { background: #16a34a; color: white; border-color: #16a34a; }
-  .filter-btn.active.f-belum { background: #dc2626; color: white; border-color: #dc2626; }
-
-  /* ===== TAB 2: ANALISIS LANJUTAN ===== */
-  .analisis-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 1rem; }
-  .analisis-full { margin-bottom: 1rem; }
-
-  /* Saiz heatmap */
-  .heatmap-wrap { overflow-x: auto; }
-  .heatmap-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .heatmap-tbl th { padding: 6px 10px; color: var(--text2); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); text-align: center; }
-  .heatmap-tbl th:first-child { text-align: left; min-width: 80px; }
-  .heatmap-tbl td { padding: 6px 10px; border-bottom: 1px solid var(--border); text-align: center; font-family: 'DM Mono', monospace; font-size: 12px; }
-  .heatmap-tbl td:first-child { text-align: left; font-weight: 600; color: var(--text); font-family: 'DM Sans', sans-serif; }
-  .heatmap-tbl tr:last-child td { border-bottom: none; }
-  .heat-cell { display: inline-block; min-width: 36px; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
-
-  /* Rumah breakdown */
-  .rumah-breakdown-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .rumah-breakdown-tbl th { padding: 6px 10px; color: var(--text2); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); text-align: center; }
-  .rumah-breakdown-tbl th:first-child { text-align: left; }
-  .rumah-breakdown-tbl td { padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: center; font-family: 'DM Mono', monospace; }
-  .rumah-breakdown-tbl td:first-child { text-align: left; font-family: 'DM Sans', sans-serif; font-weight: 600; }
-  .rumah-breakdown-tbl tr:last-child td { border-bottom: none; }
-  .rumah-breakdown-tbl tr.total-row td { background: var(--surface2); font-weight: 700; border-top: 2px solid var(--border); border-bottom: none; }
-
-  /* Lengan chart */
-  .lengan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .pie-wrap { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-  .donut-svg { overflow: visible; }
-  .legend-row { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .leg-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text2); }
-  .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
-
-  /* Stacked bar rumah x lengan */
-  .stacked-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-  .stacked-lbl { font-size: 11px; color: var(--text2); width: 60px; flex-shrink: 0; text-align: right; }
-  .stacked-bar { flex: 1; height: 24px; border-radius: 5px; overflow: hidden; display: flex; }
-  .stacked-seg { height: 100%; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; color: white; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); min-width: 0; overflow: hidden; }
-  .stacked-total { font-size: 11px; font-weight: 600; color: var(--text); width: 28px; text-align: right; font-family: 'DM Mono', monospace; }
-
-  /* Saiz per rumah */
-  .saiz-rumah-tbl { width: 100%; border-collapse: collapse; font-size: 12px; }
-  .saiz-rumah-tbl th { padding: 6px 8px; color: var(--text2); font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; border-bottom: 1px solid var(--border); text-align: center; background: var(--surface2); }
-  .saiz-rumah-tbl th:first-child { text-align: left; }
-  .saiz-rumah-tbl td { padding: 6px 8px; border-bottom: 1px solid var(--border); text-align: center; color: var(--text2); font-family: 'DM Mono', monospace; font-size: 11px; }
-  .saiz-rumah-tbl td:first-child { text-align: left; font-weight: 600; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 12px; }
-  .saiz-rumah-tbl tr.total-row td { background: var(--surface2); font-weight: 700; border-top: 2px solid var(--border); border-bottom: none; }
-
-  .section-title { font-size: 12px; font-weight: 700; color: var(--text); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--border); }
-
-  @media(max-width: 700px) {
-    .stat-row { grid-template-columns: repeat(2,1fr); }
-    .charts-row, .analisis-grid, .lengan-grid { grid-template-columns: 1fr; }
-    .layout { grid-template-columns: 1fr; }
-    .kelas-panel { position: static; }
-    .topbar { height: auto; padding: 0.75rem 1rem; flex-wrap: wrap; }
-    .main { padding: 0 1rem 2rem; }
-    .status-wrap { padding: 0.75rem 1rem; }
-    .tab-bar { padding: 0 1rem; overflow-x: auto; }
+  @media print {
+    body { background: white; font-size: 11px; }
+    .topbar, .status-wrap, .filter-bar, .no-print { display: none !important; }
+    .main { padding: 0; max-width: 100%; }
+    .laporan-wrap { gap: 1rem; }
+    .rumah-section { border: 1px solid #ccc; border-radius: 6px; break-inside: avoid; page-break-inside: avoid; }
+    .rumah-header { padding: 10px 14px; }
+    .rumah-name { font-size: 13px; }
+    .supplier-tbl th, .supplier-tbl td { padding: 6px 8px; font-size: 11px; }
+    .grand-section { background: #f0efeb !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; border-radius: 6px; }
+    .grand-tbl th { color: #666 !important; }
+    .grand-tbl td { color: #333 !important; }
+    .grand-tbl tr.grand-jumlah td { color: #0d1b2a !important; }
+    .grand-tbl td.gval { color: #000 !important; }
+    .grand-header { border-bottom: 1px solid #ccc; }
+    .grand-title { color: #0d1b2a !important; }
+    .hidden-section { display: none !important; }
   }
 </style>
 </head>
@@ -179,215 +108,55 @@
 
 <div class="topbar">
   <div>
-    <h1>Analisis Tempahan Baju Sukan 2026</h1>
+    <h1>Laporan Supplier — Baju Sukan 2026</h1>
     <div class="topbar-sub" id="status-txt">Klik Muat Data untuk bermula</div>
   </div>
   <div class="topbar-right">
-    <select class="interval-sel" id="interval-sel" onchange="changeInterval()">
-      <option value="0">Auto refresh: Mati</option>
-      <option value="30">Setiap 30 saat</option>
-      <option value="60" selected>Setiap 1 minit</option>
-      <option value="120">Setiap 2 minit</option>
-      <option value="300">Setiap 5 minit</option>
-    </select>
-    <div class="ring-wrap" id="ring-wrap" style="display:none">
-      <svg width="34" height="34" viewBox="0 0 34 34">
-        <circle class="ring-bg" cx="17" cy="17" r="14"/>
-        <circle class="ring-fg" id="ring-fg" cx="17" cy="17" r="14" stroke-dasharray="87.96" stroke-dashoffset="0"/>
-      </svg>
-      <span class="ring-num" id="ring-num">60</span>
-    </div>
-    <button class="btn-refresh" onclick="loadData()">
+    <button class="btn btn-outline no-print" onclick="loadData()">
       <span class="spin" id="spin-ico">↻</span> Muat Data
+    </button>
+    <button class="btn btn-gold no-print" onclick="window.print()">
+      🖨️ Print Laporan
     </button>
   </div>
 </div>
 
-<div class="tab-bar">
-  <button class="tab-btn active" onclick="switchTab('utama', this)">📊 Papan Utama</button>
-  <button class="tab-btn" onclick="switchTab('analisis', this)">🔍 Analisis Lanjutan</button>
-</div>
-
-<div class="status-wrap">
+<div class="status-wrap no-print">
   <div class="status-bar">
     <span class="s-dot" id="s-dot"></span>
-    <span id="s-msg">Belum dimuatkan. Klik "Muat Data" untuk ambil data terkini dari Google Sheets.</span>
+    <span id="s-msg">Belum dimuatkan. Klik "Muat Data" untuk ambil data terkini.</span>
   </div>
 </div>
 
-<!-- TAB 1: UTAMA -->
-<div class="tab-content active" id="tab-utama">
 <div class="main">
-  <div class="stat-row">
-    <div class="stat-box"><div class="s-lbl">Jumlah Pelajar</div><div class="s-val" id="st-pelajar">—</div><div class="s-sub">orang</div></div>
-    <div class="stat-box"><div class="s-lbl">Jumlah Unit</div><div class="s-val" id="st-unit">—</div><div class="s-sub">helai</div></div>
-    <div class="stat-box" style="--accent:#16a34a"><div class="s-lbl">Sudah Bayar</div><div class="s-val" id="st-bayar" style="color:#16a34a">—</div><div class="s-sub" id="st-bayar-sub">orang</div></div>
-    <div class="stat-box" style="--accent:#dc2626"><div class="s-lbl">Belum Bayar</div><div class="s-val" id="st-belum" style="color:#dc2626">—</div><div class="s-sub" id="st-belum-sub">orang</div></div>
+  <div class="filter-bar no-print" id="filter-bar">
+    <span class="filter-lbl">Tapis Rumah:</span>
+    <button class="rumah-btn" id="fb-semua" onclick="filterRumah('semua', this)" style="background:var(--navy);color:white;border-color:var(--navy)">Semua</button>
+    <div id="rumah-filter-btns" style="display:flex;gap:6px;flex-wrap:wrap"></div>
   </div>
 
-  <div class="charts-row">
-    <div class="card">
-      <div class="card-head">Analisis Rumah Sukan</div>
-      <div id="rumah-chart"><div class="empty">Belum ada data</div></div>
-    </div>
-    <div class="card">
-      <div class="card-head">Jenis Baju (unit)</div>
-      <div id="jenis-chart"><div class="empty">Belum ada data</div></div>
-    </div>
+  <div class="laporan-wrap" id="laporan-wrap">
+    <div class="empty">Belum ada data. Klik "Muat Data".</div>
   </div>
-
-  <div class="layout">
-    <div class="kelas-panel">
-      <div class="panel-head">Senarai Kelas</div>
-      <div class="kelas-list" id="kelas-list"><div class="empty">Belum ada data</div></div>
-    </div>
-    <div class="right-panel">
-      <div class="card">
-        <div class="card-head">
-          <span id="saiz-title">Rumusan Saiz — Semua Kelas</span>
-          <button class="all-btn active" id="all-btn" onclick="selectAll()">Semua</button>
-        </div>
-        <div class="murid-wrap">
-          <table class="saiz-tbl">
-            <thead><tr><th>Saiz</th><th>Lengan Pendek</th><th>Lengan Panjang</th><th>Jumlah</th></tr></thead>
-            <tbody id="saiz-body"><tr><td colspan="4" class="empty">Belum ada data</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <span id="murid-title">Senarai Pelajar — Semua Kelas</span>
-          <span style="font-size:11px;color:var(--text3);font-family:'DM Mono',monospace" id="murid-count"></span>
-        </div>
-        <div style="display:flex;gap:8px;margin-bottom:10px">
-          <button class="filter-btn active f-semua" id="f-semua" onclick="filterBayar('semua')">Semua</button>
-          <button class="filter-btn" id="f-bayar" onclick="filterBayar('bayar')">&#10003; Sudah Bayar</button>
-          <button class="filter-btn" id="f-belum" onclick="filterBayar('belum')">&#x2715; Belum Bayar</button>
-        </div>
-        <div class="murid-wrap">
-          <table class="murid-tbl">
-            <colgroup><col style="width:26%"><col style="width:14%"><col style="width:8%"><col style="width:16%"><col style="width:12%"><col style="width:7%"><col style="width:11%"></colgroup>
-            <thead><tr><th>Nama</th><th>Kelas</th><th>Saiz</th><th>Jenis</th><th>Rumah</th><th>Qty</th><th>Bayaran</th></tr></thead>
-            <tbody id="murid-body"><tr><td colspan="7" class="empty">Belum ada data</td></tr></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-</div>
-
-<!-- TAB 2: ANALISIS LANJUTAN -->
-<div class="tab-content" id="tab-analisis">
-<div class="main">
-
-  <!-- SEKSYEN 1: Saiz -->
-  <div class="card analisis-full" style="margin-top:0">
-    <div class="card-head">
-      <span>📐 Analisis Mengikut Saiz</span>
-      <span style="font-size:11px;color:var(--text3)">Bilangan unit mengikut saiz & jenis lengan</span>
-    </div>
-    <div class="section-title">Carta Bar — Saiz vs Jumlah Unit</div>
-    <div id="saiz-bar-chart"><div class="empty">Belum ada data</div></div>
-    <div style="margin-top:1.5rem">
-      <div class="section-title">Pecahan Saiz Mengikut Kelas (Heatmap)</div>
-      <div class="heatmap-wrap">
-        <table class="heatmap-tbl" id="heatmap-tbl">
-          <thead id="heatmap-head"></thead>
-          <tbody id="heatmap-body"><tr><td colspan="10" class="empty">Belum ada data</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- SEKSYEN 2: Rumah Sukan -->
-  <div class="card analisis-full">
-    <div class="card-head">
-      <span>🏠 Analisis Mengikut Rumah Sukan</span>
-      <span style="font-size:11px;color:var(--text3)">Pecahan lengkap unit dan bayaran</span>
-    </div>
-    <div class="analisis-grid">
-      <div>
-        <div class="section-title">Unit Mengikut Rumah & Jenis Lengan (Bar Bertindan)</div>
-        <div id="stacked-rumah"><div class="empty">Belum ada data</div></div>
-        <div class="legend-row" style="margin-top:10px">
-          <span class="leg-item"><span class="leg-dot" style="background:#2563a8"></span> Lengan Pendek</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#16a34a"></span> Lengan Panjang</span>
-        </div>
-      </div>
-      <div>
-        <div class="section-title">Status Bayaran Mengikut Rumah</div>
-        <div id="bayar-rumah"><div class="empty">Belum ada data</div></div>
-        <div class="legend-row" style="margin-top:10px">
-          <span class="leg-item"><span class="leg-dot" style="background:#16a34a"></span> Sudah Bayar</span>
-          <span class="leg-item"><span class="leg-dot" style="background:#dc2626"></span> Belum Bayar</span>
-        </div>
-      </div>
-    </div>
-    <div style="margin-top:1.5rem">
-      <div class="section-title">Jadual Lengkap — Rumah Sukan</div>
-      <div class="murid-wrap">
-        <table class="rumah-breakdown-tbl" id="rumah-breakdown-tbl">
-          <thead><tr><th>Rumah Sukan</th><th>Lengan Pendek</th><th>Lengan Panjang</th><th>Jumlah Unit</th><th>Pelajar</th><th>Sudah Bayar</th><th>Belum Bayar</th><th>% Bayar</th></tr></thead>
-          <tbody id="rumah-breakdown-body"><tr><td colspan="8" class="empty">Belum ada data</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- SEKSYEN 3: Jenis Lengan -->
-  <div class="card analisis-full">
-    <div class="card-head">
-      <span>👕 Analisis Jenis Lengan Pendek vs Panjang</span>
-      <span style="font-size:11px;color:var(--text3)">Perbandingan menyeluruh</span>
-    </div>
-    <div class="lengan-grid">
-      <div class="pie-wrap">
-        <div class="section-title" style="text-align:center;border:none;margin-bottom:4px">Nisbah Unit (Donut)</div>
-        <svg class="donut-svg" id="donut-svg" width="180" height="180" viewBox="0 0 180 180"><text id="donut-center" x="90" y="95" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text2)">—</text></svg>
-        <div class="legend-row" id="donut-legend"></div>
-      </div>
-      <div>
-        <div class="section-title">Perbandingan Mengikut Kelas</div>
-        <div id="lengan-kelas-chart"><div class="empty">Belum ada data</div></div>
-      </div>
-    </div>
-    <div style="margin-top:1.5rem">
-      <div class="section-title">Pecahan Saiz Mengikut Jenis Lengan</div>
-      <div class="murid-wrap">
-        <table class="saiz-tbl" id="lengan-saiz-tbl">
-          <thead><tr><th>Saiz</th><th>Lengan Pendek (unit)</th><th>% LP</th><th>Lengan Panjang (unit)</th><th>% LPJ</th><th>Jumlah</th></tr></thead>
-          <tbody id="lengan-saiz-body"><tr><td colspan="6" class="empty">Belum ada data</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</div>
 </div>
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycby6PwVunaqHQ8ouNuUWBgPs9sSPkD-oooUxmmOJNK6Mr4StI8zmXzq64CoezFi7GdA2VQ/exec';
-const RUMAH_CLR = { 'ALPHA':'#c0392b','BETA':'#2563a8','GAMMA':'#ca8a04','DELTA':'#16a34a','SIGMA':'#7c3aed','OMEGA':'#0891b2' };
+
+const RUMAH_CLR = {
+  'ALPHA':'#c0392b','BETA':'#2563a8','GAMMA':'#ca8a04',
+  'DELTA':'#16a34a','SIGMA':'#7c3aed','OMEGA':'#0891b2'
+};
 const SAIZ_ORDER = ['XS','S','M','L','XL','2XL','3XL','4XL','5XL'];
 
-let allData = [], selectedKelas = null;
-let intervalId = null, countdownId = null, remaining = 60;
-let prevCount = 0;
-let activeBayarFilter = 'semua';
-
-function switchTab(id, btn) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('tab-' + id).classList.add('active');
-  btn.classList.add('active');
-}
+let allData = [];
+let activeFilter = 'semua';
 
 function mapRow(r) {
   return {
     nama: (r['NAMA (HURUF BESAR)'] || r['NAMA'] || '').toString().toUpperCase().trim(),
     kelas: (r['KELAS'] || '').toString().toUpperCase().trim(),
-    saiz: (r['SAIZ'] || '').toString().toUpperCase().trim(),
+    saiz: (r['SAIZ'] || '').toString().toUpperCase().trim().replace('XXL','2XL'),
     jenis: (r['JENIS'] || '').toString().trim(),
     rumah: (r['RUMAH SUKAN'] || r['RUMAH'] || '').toString().toUpperCase().trim(),
     kuantiti: parseInt(r['KUANTITI']) || 1,
@@ -395,413 +164,162 @@ function mapRow(r) {
   };
 }
 
-function isPanjang(jenis) { return jenis.toLowerCase().includes('panjang'); }
-function countBy(arr,k){ return arr.reduce((a,r)=>{ a[r[k]]=(a[r[k]]||0)+1; return a; },{}); }
-function sumBy(arr,k,v){ return arr.reduce((a,r)=>{ a[r[k]]=(a[r[k]]||0)+(r[v]||0); return a; },{}); }
+function isPanjang(j) { return j.toLowerCase().includes('panjang'); }
 
-function normSaiz(s){ return s.replace('XXL','2XL'); }
-
-// ====== TAB 1 RENDERS ======
-function renderStats(d) {
-  const sudah = d.filter(r=>r.bayaran).length;
-  const belum = d.length - sudah;
-  document.getElementById('st-pelajar').textContent = d.length;
-  document.getElementById('st-unit').textContent = d.reduce((s,r)=>s+r.kuantiti,0);
-  document.getElementById('st-bayar').textContent = sudah;
-  document.getElementById('st-bayar-sub').textContent = sudah + ' / ' + d.length + ' orang';
-  document.getElementById('st-belum').textContent = belum;
-  document.getElementById('st-belum-sub').textContent = Math.round(belum/d.length*100||0) + '% belum selesai';
-}
-
-function renderRumah(d) {
-  const list = Object.entries(countBy(d,'rumah')).sort((a,b)=>b[1]-a[1]);
-  const max = Math.max(...list.map(x=>x[1]),1);
-  document.getElementById('rumah-chart').innerHTML = list.length ? list.map(([r,n])=>`
-    <div class="bar-row">
-      <span class="b-lbl"><span class="b-dot" style="background:${RUMAH_CLR[r]||'#888'}"></span>${r}</span>
-      <div class="b-track"><div class="b-fill" style="width:${Math.round(n/max*100)}%;background:${RUMAH_CLR[r]||'#888'}">${n}</div></div>
-      <span class="b-num">${n}</span>
-    </div>`).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderJenis(d) {
-  const map = sumBy(d,'jenis','kuantiti');
-  const list = Object.entries(map);
-  const total = list.reduce((s,x)=>s+x[1],0)||1;
-  const max = Math.max(...list.map(x=>x[1]),1);
-  const clr = ['#2563a8','#16a34a','#d97706'];
-  document.getElementById('jenis-chart').innerHTML = list.length ? list.map(([j,n],i)=>`
-    <div class="bar-row" style="margin-bottom:10px">
-      <span class="b-lbl" style="width:90px;text-align:right">${j}</span>
-      <div class="b-track"><div class="b-fill" style="width:${Math.round(n/max*100)}%;background:${clr[i%clr.length]}">${n} unit</div></div>
-      <span class="b-num" style="width:38px;font-size:11px">${Math.round(n/total*100)}%</span>
-    </div>`).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderKelas(d) {
-  const map = countBy(d,'kelas');
-  const list = Object.keys(map).sort();
-  document.getElementById('kelas-list').innerHTML = list.length ? list.map(k=>`
-    <div class="kelas-item${selectedKelas===k?' active':''}" id="ki-${k.replace(/\s/g,'_')}" onclick="selectKelas('${k}')">
-      <span>${k}</span><span class="kelas-badge">${map[k]}</span>
-    </div>`).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderSaiz(d, kelas) {
-  const f = kelas ? d.filter(r=>r.kelas===kelas) : d;
-  const sp = {}, sj = {};
-  f.forEach(r=>{
-    const s=normSaiz(r.saiz), q=r.kuantiti;
-    if(isPanjang(r.jenis)) sj[s]=(sj[s]||0)+q;
-    else sp[s]=(sp[s]||0)+q;
+function buildLaporanData(data) {
+  const rumahMap = {};
+  data.forEach(r => {
+    if(!r.rumah) return;
+    if(!rumahMap[r.rumah]) rumahMap[r.rumah] = { pendek:{}, panjang:{} };
+    const jenis = isPanjang(r.jenis) ? 'panjang' : 'pendek';
+    rumahMap[r.rumah][jenis][r.saiz] = (rumahMap[r.rumah][jenis][r.saiz]||0) + r.kuantiti;
   });
-  const all = [...new Set([...Object.keys(sp),...Object.keys(sj)])];
-  const ordered = SAIZ_ORDER.filter(s=>all.includes(s));
-  const rest = all.filter(s=>!SAIZ_ORDER.includes(s));
-  let tp=0, tj=0;
-  const rows = [...ordered,...rest].map(s=>{
-    const p=sp[s]||0, j=sj[s]||0; tp+=p; tj+=j;
-    return `<tr><td>${s}</td><td>${p||'—'}</td><td>${j||'—'}</td><td>${p+j}</td></tr>`;
+  const saizSet = new Set();
+  data.forEach(r => saizSet.add(r.saiz));
+  const saizList = [...SAIZ_ORDER.filter(s=>saizSet.has(s)), ...[...saizSet].filter(s=>!SAIZ_ORDER.includes(s))];
+  return { rumahMap, saizList };
+}
+
+function renderLaporan(data) {
+  const { rumahMap, saizList } = buildLaporanData(data);
+  const rumahList = Object.keys(RUMAH_CLR).filter(r=>rumahMap[r]).concat(
+    Object.keys(rumahMap).filter(r=>!RUMAH_CLR[r])
+  );
+
+  document.getElementById('rumah-filter-btns').innerHTML = rumahList.map(r=>{
+    const clr = RUMAH_CLR[r]||'#888';
+    const isActive = activeFilter === r;
+    return `<button class="rumah-btn" id="fb-${r}" onclick="filterRumah('${r}', this)"
+      style="${isActive?`background:${clr};color:white;border-color:${clr}`:''}">
+      <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${clr};margin-right:4px;vertical-align:middle"></span>${r}
+    </button>`;
   }).join('');
-  document.getElementById('saiz-body').innerHTML = rows + `<tr class="total-row"><td>JUMLAH</td><td>${tp}</td><td>${tj}</td><td>${tp+tj}</td></tr>`;
-  document.getElementById('saiz-title').textContent = kelas ? `Rumusan Saiz — ${kelas}` : 'Rumusan Saiz — Semua Kelas';
-}
 
-function filterBayar(mode) {
-  activeBayarFilter = mode;
-  document.querySelectorAll('.filter-btn').forEach(b=>{ b.classList.remove('active','f-semua','f-bayar','f-belum'); });
-  const btn = document.getElementById('f-'+mode);
-  if(btn){ btn.classList.add('active', 'f-'+mode); }
-  renderMurid(allData, selectedKelas);
-}
+  const grandPendek = {}, grandPanjang = {};
 
-function renderMurid(d, kelas) {
-  let f = kelas ? d.filter(r=>r.kelas===kelas) : d;
-  if(activeBayarFilter==='bayar') f = f.filter(r=>r.bayaran);
-  else if(activeBayarFilter==='belum') f = f.filter(r=>!r.bayaran);
-  document.getElementById('murid-title').textContent = kelas ? `Senarai Pelajar — ${kelas}` : 'Senarai Pelajar — Semua Kelas';
-  document.getElementById('murid-count').textContent = f.length + ' orang';
-  document.getElementById('murid-body').innerHTML = f.length ? f.map(r=>{
-    const c = RUMAH_CLR[r.rumah]||'#888';
-    const jp = isPanjang(r.jenis);
-    const bayarPill = r.bayaran
-      ? '<span class="pill" style="background:#dcfce7;color:#15803d">&#10003; Bayar</span>'
-      : '<span class="pill" style="background:#fee2e2;color:#b91c1c">&#x2715; Belum</span>';
-    return `<tr>
-      <td title="${r.nama}">${r.nama}</td>
-      <td>${r.kelas}</td>
-      <td><span class="pill" style="background:#eff6ff;color:#1e40af">${r.saiz}</span></td>
-      <td><span class="pill" style="background:${jp?'#fef3c7':'#f0fdf4'};color:${jp?'#92400e':'#166534'}">${r.jenis}</span></td>
-      <td><span class="pill" style="background:${c}18;color:${c}">${r.rumah}</span></td>
-      <td style="text-align:center;font-weight:600;font-family:'DM Mono',monospace">${r.kuantiti}</td>
-      <td style="text-align:center">${bayarPill}</td>
-    </tr>`;
-  }).join('') : '<tr><td colspan="7" class="empty">Tiada rekod</td></tr>';
-}
+  const sections = rumahList.map(rumah => {
+    const d = rumahMap[rumah];
+    const clr = RUMAH_CLR[rumah]||'#888';
 
-function selectKelas(k) {
-  selectedKelas = k;
-  document.querySelectorAll('.kelas-item').forEach(el=>el.classList.remove('active'));
-  const el = document.getElementById('ki-'+k.replace(/\s/g,'_'));
-  if(el) el.classList.add('active');
-  document.getElementById('all-btn').classList.remove('active');
-  renderSaiz(allData,k); renderMurid(allData,k);
-}
+    saizList.forEach(s=>{
+      grandPendek[s] = (grandPendek[s]||0) + (d.pendek[s]||0);
+      grandPanjang[s] = (grandPanjang[s]||0) + (d.panjang[s]||0);
+    });
 
-function selectAll() {
-  selectedKelas = null;
-  document.querySelectorAll('.kelas-item').forEach(el=>el.classList.remove('active'));
-  document.getElementById('all-btn').classList.add('active');
-  renderSaiz(allData,null); renderMurid(allData,null);
-}
+    const totPendek = saizList.reduce((a,s)=>a+(d.pendek[s]||0),0);
+    const totPanjang = saizList.reduce((a,s)=>a+(d.panjang[s]||0),0);
+    const totRumah = totPendek + totPanjang;
+    const saizTot = saizList.reduce((a,s)=>{ a[s]=(d.pendek[s]||0)+(d.panjang[s]||0); return a; },{});
 
-// ====== TAB 2 RENDERS ======
+    const pendekRow = saizList.map(s=>{ const v=d.pendek[s]||0; return `<td class="${v?'val-cell':'zero-cell'}">${v||'—'}</td>`; }).join('');
+    const panjangRow = saizList.map(s=>{ const v=d.panjang[s]||0; return `<td class="${v?'val-cell':'zero-cell'}">${v||'—'}</td>`; }).join('');
+    const jumlahRow = saizList.map(s=>{ const v=saizTot[s]||0; return `<td>${v||'—'}</td>`; }).join('');
 
-function heatColor(val, max) {
-  if(!val || !max) return { bg:'#f0efeb', txt:'#9b9790' };
-  const pct = val/max;
-  if(pct >= 0.75) return { bg:'#1e40af', txt:'white' };
-  if(pct >= 0.5)  return { bg:'#3b82f6', txt:'white' };
-  if(pct >= 0.25) return { bg:'#93c5fd', txt:'#1e3a6e' };
-  return { bg:'#dbeafe', txt:'#1e40af' };
-}
+    const hidden = activeFilter!=='semua' && activeFilter!==rumah ? 'hidden-section' : '';
 
-function renderSaizBar(d) {
-  const sp = {}, sj = {};
-  d.forEach(r=>{
-    const s=normSaiz(r.saiz), q=r.kuantiti;
-    if(isPanjang(r.jenis)) sj[s]=(sj[s]||0)+q;
-    else sp[s]=(sp[s]||0)+q;
-  });
-  const all = [...new Set([...Object.keys(sp),...Object.keys(sj)])];
-  const ordered = [...SAIZ_ORDER.filter(s=>all.includes(s)), ...all.filter(s=>!SAIZ_ORDER.includes(s))];
-  const maxVal = Math.max(...ordered.map(s=>(sp[s]||0)+(sj[s]||0)), 1);
-
-  document.getElementById('saiz-bar-chart').innerHTML = ordered.length ? ordered.map(s=>{
-    const p=sp[s]||0, j=sj[s]||0, tot=p+j;
-    const wpct = Math.round(tot/maxVal*100);
-    const ppct = tot ? Math.round(p/tot*100) : 0;
-    const jpct = tot ? 100-ppct : 0;
-    return `<div class="bar-row">
-      <span class="b-lbl" style="width:40px;text-align:right;font-weight:600;color:var(--text)">${s}</span>
-      <div class="b-track" style="height:26px">
-        <div style="width:${wpct}%;height:100%;display:flex;border-radius:5px;overflow:hidden">
-          ${p?`<div style="width:${ppct}%;background:#2563a8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:white;overflow:hidden;min-width:0">${p>2?p:''}</div>`:''}
-          ${j?`<div style="width:${jpct}%;background:#16a34a;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:600;color:white;overflow:hidden;min-width:0">${j>2?j:''}</div>`:''}
-        </div>
-      </div>
-      <span class="b-num" style="width:36px">${tot}</span>
-    </div>`;
-  }).join('') + `<div class="legend-row" style="margin-top:10px">
-    <span class="leg-item"><span class="leg-dot" style="background:#2563a8"></span> Lengan Pendek</span>
-    <span class="leg-item"><span class="leg-dot" style="background:#16a34a"></span> Lengan Panjang</span>
-  </div>` : '<div class="empty">Tiada data</div>';
-}
-
-function renderHeatmap(d) {
-  const kelasList = [...new Set(d.map(r=>r.kelas))].sort();
-  const saizList = [...SAIZ_ORDER.filter(s=>d.some(r=>normSaiz(r.saiz)===s)), ...d.filter(r=>!SAIZ_ORDER.includes(normSaiz(r.saiz))).map(r=>normSaiz(r.saiz)).filter((v,i,a)=>a.indexOf(v)===i)];
-
-  // build matrix
-  const mat = {};
-  d.forEach(r=>{
-    const s=normSaiz(r.saiz);
-    if(!mat[r.kelas]) mat[r.kelas]={};
-    mat[r.kelas][s] = (mat[r.kelas][s]||0) + r.kuantiti;
-  });
-  const globalMax = Math.max(...kelasList.flatMap(k=>saizList.map(s=>mat[k]?.[s]||0)), 1);
-
-  document.getElementById('heatmap-head').innerHTML = `<tr><th>Kelas</th>${saizList.map(s=>`<th>${s}</th>`).join('')}<th>Jumlah</th></tr>`;
-  document.getElementById('heatmap-body').innerHTML = kelasList.map(k=>{
-    const tot = saizList.reduce((s,sz)=>s+(mat[k]?.[sz]||0),0);
-    return `<tr>
-      <td>${k}</td>
-      ${saizList.map(s=>{
-        const v=mat[k]?.[s]||0;
-        const {bg,txt} = heatColor(v,globalMax);
-        return `<td><span class="heat-cell" style="background:${v?bg:'transparent'};color:${v?txt:'var(--text3)'}">${v||'—'}</span></td>`;
-      }).join('')}
-      <td style="font-weight:700;color:var(--text)">${tot}</td>
-    </tr>`;
-  }).join('') || '<tr><td colspan="20" class="empty">Tiada data</td></tr>';
-}
-
-function renderStackedRumah(d) {
-  const rumahList = Object.keys(RUMAH_CLR).filter(r=>d.some(x=>x.rumah===r));
-  const extras = [...new Set(d.map(x=>x.rumah))].filter(r=>!RUMAH_CLR[r]);
-  const all = [...rumahList, ...extras];
-
-  const sp={}, sj={};
-  d.forEach(r=>{ if(isPanjang(r.jenis)) sj[r.rumah]=(sj[r.rumah]||0)+r.kuantiti; else sp[r.rumah]=(sp[r.rumah]||0)+r.kuantiti; });
-  const maxVal = Math.max(...all.map(r=>(sp[r]||0)+(sj[r]||0)),1);
-
-  document.getElementById('stacked-rumah').innerHTML = all.length ? all.map(r=>{
-    const p=sp[r]||0, j=sj[r]||0, tot=p+j;
-    const ppct=tot?Math.round(p/tot*100):0, jpct=tot?100-ppct:0;
-    const wid=Math.round(tot/maxVal*100);
-    return `<div class="stacked-row">
-      <span class="stacked-lbl" style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:${RUMAH_CLR[r]||'#888'};flex-shrink:0"></span>${r}</span>
-      <div class="stacked-bar" style="background:var(--surface2)">
-        <div style="width:${wid}%;height:100%;display:flex;border-radius:5px;overflow:hidden">
-          ${p?`<div class="stacked-seg" style="width:${ppct}%;background:#2563a8">${p>3?p:''}</div>`:''}
-          ${j?`<div class="stacked-seg" style="width:${jpct}%;background:#16a34a">${j>3?j:''}</div>`:''}
-        </div>
-      </div>
-      <span class="stacked-total">${tot}</span>
-    </div>`;
-  }).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderBayarRumah(d) {
-  const rumahList = [...new Set(d.map(r=>r.rumah))].sort();
-  const bayar={}, belum={};
-  d.forEach(r=>{ if(r.bayaran) bayar[r.rumah]=(bayar[r.rumah]||0)+1; else belum[r.rumah]=(belum[r.rumah]||0)+1; });
-  const maxVal = Math.max(...rumahList.map(r=>(bayar[r]||0)+(belum[r]||0)),1);
-
-  document.getElementById('bayar-rumah').innerHTML = rumahList.length ? rumahList.map(r=>{
-    const b=bayar[r]||0, bl=belum[r]||0, tot=b+bl;
-    const bpct=tot?Math.round(b/tot*100):0;
-    const wid=Math.round(tot/maxVal*100);
-    return `<div class="stacked-row">
-      <span class="stacked-lbl" style="display:flex;align-items:center;gap:4px"><span style="width:8px;height:8px;border-radius:50%;background:${RUMAH_CLR[r]||'#888'};flex-shrink:0"></span>${r}</span>
-      <div class="stacked-bar" style="background:var(--surface2)">
-        <div style="width:${wid}%;height:100%;display:flex;border-radius:5px;overflow:hidden">
-          ${b?`<div class="stacked-seg" style="width:${bpct}%;background:#16a34a">${b>3?b:''}</div>`:''}
-          ${bl?`<div class="stacked-seg" style="width:${100-bpct}%;background:#dc2626">${bl>3?bl:''}</div>`:''}
-        </div>
-      </div>
-      <span class="stacked-total">${tot}</span>
-    </div>`;
-  }).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderRumahBreakdown(d) {
-  const rumahList = [...new Set(d.map(r=>r.rumah))].sort();
-  let totP=0, totJ=0, totUnit=0, totPel=0, totBayar=0, totBelum=0;
-  const rows = rumahList.map(r=>{
-    const sub = d.filter(x=>x.rumah===r);
-    const p = sub.filter(x=>!isPanjang(x.jenis)).reduce((s,x)=>s+x.kuantiti,0);
-    const j = sub.filter(x=>isPanjang(x.jenis)).reduce((s,x)=>s+x.kuantiti,0);
-    const unit=p+j, pel=sub.length;
-    const bayar=sub.filter(x=>x.bayaran).length;
-    const blm=pel-bayar;
-    const pct=pel?Math.round(bayar/pel*100):0;
-    totP+=p; totJ+=j; totUnit+=unit; totPel+=pel; totBayar+=bayar; totBelum+=blm;
-    const clr=RUMAH_CLR[r]||'#888';
-    return `<tr>
-      <td><span style="display:inline-flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:50%;background:${clr}"></span>${r}</span></td>
-      <td>${p}</td><td>${j}</td><td style="font-weight:600;color:var(--text)">${unit}</td>
-      <td>${pel}</td>
-      <td style="color:#16a34a;font-weight:600">${bayar}</td>
-      <td style="color:#dc2626;font-weight:600">${blm}</td>
-      <td>
-        <div style="display:flex;align-items:center;gap:6px">
-          <div style="flex:1;height:6px;background:var(--surface2);border-radius:3px;overflow:hidden">
-            <div style="width:${pct}%;height:100%;background:#16a34a;border-radius:3px"></div>
+    return `<div class="rumah-section ${hidden}" id="sec-${rumah}">
+      <div class="rumah-header">
+        <div class="rumah-title">
+          <span class="rumah-badge" style="background:${clr}"></span>
+          <div>
+            <div class="rumah-name">RUMAH ${rumah}</div>
+            <div class="rumah-total">Lengan Pendek: ${totPendek} unit &nbsp;|&nbsp; Lengan Panjang: ${totPanjang} unit</div>
           </div>
-          <span style="font-size:11px;font-weight:600;color:${pct>=80?'#16a34a':pct>=50?'#d97706':'#dc2626'};min-width:32px">${pct}%</span>
         </div>
-      </td>
-    </tr>`;
-  }).join('');
-  const totPct = totPel?Math.round(totBayar/totPel*100):0;
-  document.getElementById('rumah-breakdown-body').innerHTML = rows + `<tr class="total-row">
-    <td>JUMLAH</td><td>${totP}</td><td>${totJ}</td><td>${totUnit}</td>
-    <td>${totPel}</td><td style="color:#16a34a">${totBayar}</td><td style="color:#dc2626">${totBelum}</td>
-    <td><span style="font-weight:700">${totPct}%</span></td>
-  </tr>`;
-}
-
-function renderDonut(d) {
-  const p = d.filter(r=>!isPanjang(r.jenis)).reduce((s,r)=>s+r.kuantiti,0);
-  const j = d.filter(r=>isPanjang(r.jenis)).reduce((s,r)=>s+r.kuantiti,0);
-  const tot = p+j||1;
-  const ppct = p/tot, jpct = j/tot;
-  const cx=90, cy=90, r=70, stroke=22;
-  const circ = 2*Math.PI*r;
-  const pArc = ppct*circ, jArc = jpct*circ;
-  const pDash = `${pArc} ${circ-pArc}`;
-  const jDash = `${jArc} ${circ-jArc}`;
-  const jOff = circ - pArc;
-
-  document.getElementById('donut-svg').innerHTML = `
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#f0efeb" stroke-width="${stroke}"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#2563a8" stroke-width="${stroke}"
-      stroke-dasharray="${pDash}" stroke-dashoffset="${circ/4}" stroke-linecap="butt" transform="rotate(-90,${cx},${cy})"/>
-    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#16a34a" stroke-width="${stroke}"
-      stroke-dasharray="${jDash}" stroke-dashoffset="0" stroke-linecap="butt"
-      transform="rotate(${-90 + ppct*360},${cx},${cy})"/>
-    <text x="${cx}" y="${cy-6}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--text)" font-family="DM Mono,monospace">${tot}</text>
-    <text x="${cx}" y="${cy+14}" text-anchor="middle" font-size="11" fill="var(--text3)" font-family="DM Sans,sans-serif">unit</text>`;
-
-  document.getElementById('donut-legend').innerHTML = `
-    <span class="leg-item"><span class="leg-dot" style="background:#2563a8"></span>Pendek: ${p} (${Math.round(ppct*100)}%)</span>
-    <span class="leg-item"><span class="leg-dot" style="background:#16a34a"></span>Panjang: ${j} (${Math.round(jpct*100)}%)</span>`;
-}
-
-function renderLenganKelas(d) {
-  const kelasList = [...new Set(d.map(r=>r.kelas))].sort();
-  const sp={}, sj={};
-  d.forEach(r=>{ if(isPanjang(r.jenis)) sj[r.kelas]=(sj[r.kelas]||0)+r.kuantiti; else sp[r.kelas]=(sp[r.kelas]||0)+r.kuantiti; });
-  const maxVal = Math.max(...kelasList.map(k=>(sp[k]||0)+(sj[k]||0)),1);
-
-  document.getElementById('lengan-kelas-chart').innerHTML = kelasList.length ? kelasList.map(k=>{
-    const p=sp[k]||0, j=sj[k]||0, tot=p+j;
-    const ppct=tot?Math.round(p/tot*100):0;
-    const wid=Math.round(tot/maxVal*100);
-    return `<div class="stacked-row" style="margin-bottom:5px">
-      <span class="stacked-lbl" style="font-size:11px;width:50px">${k}</span>
-      <div class="stacked-bar" style="background:var(--surface2);height:18px">
-        <div style="width:${wid}%;height:100%;display:flex;border-radius:4px;overflow:hidden">
-          ${p?`<div class="stacked-seg" style="width:${ppct}%;background:#2563a8;font-size:9px">${p>2?p:''}</div>`:''}
-          ${j?`<div class="stacked-seg" style="width:${100-ppct}%;background:#16a34a;font-size:9px">${j>2?j:''}</div>`:''}
-        </div>
+        <span class="rumah-subtotal">${totRumah} unit</span>
       </div>
-      <span class="stacked-total" style="font-size:11px">${tot}</span>
+      <div class="tbl-wrap">
+        <table class="supplier-tbl">
+          <thead>
+            <tr>
+              <th>Jenis Baju</th>
+              ${saizList.map(s=>`<th>${s}</th>`).join('')}
+              <th>Jumlah</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="jenis-pill" style="background:#dbeafe;color:#1e40af">Lengan Pendek</span></td>
+              ${pendekRow}
+              <td class="val-cell">${totPendek}</td>
+            </tr>
+            <tr>
+              <td><span class="jenis-pill" style="background:#dcfce7;color:#166534">Lengan Panjang</span></td>
+              ${panjangRow}
+              <td class="val-cell">${totPanjang}</td>
+            </tr>
+            <tr class="jumlah-row">
+              <td>Jumlah Saiz</td>
+              ${jumlahRow}
+              <td>${totRumah}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>`;
-  }).join('') : '<div class="empty">Tiada data</div>';
-}
-
-function renderLenganSaiz(d) {
-  const sp={}, sj={};
-  d.forEach(r=>{
-    const s=normSaiz(r.saiz), q=r.kuantiti;
-    if(isPanjang(r.jenis)) sj[s]=(sj[s]||0)+q;
-    else sp[s]=(sp[s]||0)+q;
-  });
-  const all = [...new Set([...Object.keys(sp),...Object.keys(sj)])];
-  const ordered = [...SAIZ_ORDER.filter(s=>all.includes(s)), ...all.filter(s=>!SAIZ_ORDER.includes(s))];
-  let totP=0, totJ=0;
-  const rows = ordered.map(s=>{
-    const p=sp[s]||0, j=sj[s]||0, tot=p+j;
-    totP+=p; totJ+=j;
-    const ppct=tot?Math.round(p/tot*100):0, jpct=tot?Math.round(j/tot*100):0;
-    return `<tr>
-      <td>${s}</td>
-      <td style="color:#1e40af;font-weight:600">${p||'—'}</td>
-      <td><span style="font-size:11px;background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px">${p?ppct+'%':'—'}</span></td>
-      <td style="color:#166534;font-weight:600">${j||'—'}</td>
-      <td><span style="font-size:11px;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px">${j?jpct+'%':'—'}</span></td>
-      <td style="font-weight:700;color:var(--text)">${tot}</td>
-    </tr>`;
   }).join('');
-  const gt = totP+totJ;
-  document.getElementById('lengan-saiz-body').innerHTML = rows + `<tr class="total-row">
-    <td>JUMLAH</td>
-    <td style="color:#1e40af">${totP}</td>
-    <td><span style="font-size:11px;background:#dbeafe;color:#1e40af;padding:1px 6px;border-radius:4px">${gt?Math.round(totP/gt*100)+'%':'—'}</span></td>
-    <td style="color:#166534">${totJ}</td>
-    <td><span style="font-size:11px;background:#dcfce7;color:#166534;padding:1px 6px;border-radius:4px">${gt?Math.round(totJ/gt*100)+'%':'—'}</span></td>
-    <td>${gt}</td>
-  </tr>`;
+
+  const grandTotPendek = saizList.reduce((a,s)=>a+(grandPendek[s]||0),0);
+  const grandTotPanjang = saizList.reduce((a,s)=>a+(grandPanjang[s]||0),0);
+  const grandTot = grandTotPendek + grandTotPanjang;
+
+  const grandPendekRow = saizList.map(s=>{ const v=grandPendek[s]||0; return `<td class="${v?'gval':''}">${v||'—'}</td>`; }).join('');
+  const grandPanjangRow = saizList.map(s=>{ const v=grandPanjang[s]||0; return `<td class="${v?'gval':''}">${v||'—'}</td>`; }).join('');
+  const grandJumlahRow = saizList.map(s=>{ const v=(grandPendek[s]||0)+(grandPanjang[s]||0); return `<td class="gval">${v||'—'}</td>`; }).join('');
+
+  const grandSection = `<div class="grand-section">
+    <div class="grand-header">
+      <div class="grand-title">📦 Ringkasan Keseluruhan — Semua Rumah Sukan</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.45);margin-top:2px">Jumlah keseluruhan: <strong style="color:var(--gold)">${grandTot} unit</strong></div>
+    </div>
+    <div class="grand-tbl-wrap">
+      <table class="grand-tbl">
+        <thead>
+          <tr>
+            <th>Jenis Baju</th>
+            ${saizList.map(s=>`<th>${s}</th>`).join('')}
+            <th>Jumlah</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Lengan Pendek</td>
+            ${grandPendekRow}
+            <td class="gval">${grandTotPendek}</td>
+          </tr>
+          <tr>
+            <td>Lengan Panjang</td>
+            ${grandPanjangRow}
+            <td class="gval">${grandTotPanjang}</td>
+          </tr>
+          <tr class="grand-jumlah">
+            <td>Jumlah Saiz</td>
+            ${grandJumlahRow}
+            <td class="gval">${grandTot}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>`;
+
+  document.getElementById('laporan-wrap').innerHTML = sections + grandSection;
 }
 
-function renderAll(d) {
-  renderStats(d);
-  renderRumah(d);
-  renderJenis(d);
-  renderKelas(d);
-  renderSaiz(d, selectedKelas);
-  renderMurid(d, selectedKelas);
-  // Tab 2
-  renderSaizBar(d);
-  renderHeatmap(d);
-  renderStackedRumah(d);
-  renderBayarRumah(d);
-  renderRumahBreakdown(d);
-  renderDonut(d);
-  renderLenganKelas(d);
-  renderLenganSaiz(d);
-}
-
-// ====== COUNTDOWN & REFRESH ======
-function startCountdown(sec) {
-  remaining = sec;
-  const circ = 87.96;
-  const ring = document.getElementById('ring-fg');
-  const num = document.getElementById('ring-num');
-  document.getElementById('ring-wrap').style.display = 'block';
-  clearInterval(countdownId);
-  countdownId = setInterval(()=>{
-    remaining--;
-    num.textContent = remaining;
-    ring.style.strokeDashoffset = circ*(1-(remaining/sec));
-    if(remaining<=0){ remaining=sec; ring.style.strokeDashoffset=0; }
-  },1000);
-}
-
-function stopCountdown() {
-  clearInterval(countdownId);
-  document.getElementById('ring-wrap').style.display='none';
-}
-
-function changeInterval() {
-  const val = parseInt(document.getElementById('interval-sel').value);
-  clearInterval(intervalId); stopCountdown();
-  if(val===0) return;
-  loadData();
-  intervalId = setInterval(loadData, val*1000);
-  startCountdown(val);
+function filterRumah(rumah, btn) {
+  activeFilter = rumah;
+  document.querySelectorAll('.rumah-btn').forEach(b=>{
+    b.style.background=''; b.style.color=''; b.style.borderColor='';
+  });
+  if(rumah==='semua'){
+    btn.style.background='var(--navy)'; btn.style.color='white'; btn.style.borderColor='var(--navy)';
+  } else {
+    const clr=RUMAH_CLR[rumah]||'#888';
+    btn.style.background=clr; btn.style.color='white'; btn.style.borderColor=clr;
+  }
+  document.querySelectorAll('.rumah-section').forEach(sec=>{
+    if(rumah==='semua' || sec.id==='sec-'+rumah) sec.classList.remove('hidden-section');
+    else sec.classList.add('hidden-section');
+  });
 }
 
 async function loadData() {
@@ -810,29 +328,22 @@ async function loadData() {
   const msg = document.getElementById('s-msg');
   ico.classList.add('spinning');
   dot.className = 's-dot loading';
-  msg.innerHTML = 'Sedang mengambil data dari Google Sheets...';
+  msg.textContent = 'Sedang mengambil data...';
   try {
     const res = await fetch(API_URL + '?t=' + Date.now());
     if(!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if(!Array.isArray(json)) throw new Error('Format data tidak sah');
-    const newData = json.map(mapRow).filter(r=>r.nama);
-    const isNew = newData.length > prevCount && prevCount > 0;
-    const added = newData.length - prevCount;
-    prevCount = newData.length;
-    allData = newData;
-    renderAll(allData);
+    allData = json.map(mapRow).filter(r=>r.nama && r.rumah && r.saiz);
+    renderLaporan(allData);
     const now = new Date().toLocaleTimeString('ms-MY');
     dot.className = 's-dot ok';
-    const badge = isNew ? `<span class="new-badge">+${added} rekod baru</span>` : '';
-    msg.innerHTML = `Data berjaya dimuatkan &mdash; <strong>${allData.length} rekod</strong>${badge} &nbsp;|&nbsp; Dikemaskini: ${now}`;
+    msg.innerHTML = `Data berjaya dimuatkan — <strong>${allData.length} rekod</strong> | Dikemaskini: ${now}`;
     document.getElementById('status-txt').textContent = allData.length + ' rekod | ' + now;
-    const sel = parseInt(document.getElementById('interval-sel').value);
-    if(sel>0){ remaining=sel; startCountdown(sel); }
   } catch(e) {
     dot.className = 's-dot';
-    dot.style.background = '#dc2626';
-    msg.textContent = 'Gagal muatkan data. Ralat: ' + e.message;
+    dot.style.background='#dc2626';
+    msg.textContent = 'Gagal muatkan data: ' + e.message;
     document.getElementById('status-txt').textContent = 'Ralat';
   } finally {
     ico.classList.remove('spinning');
